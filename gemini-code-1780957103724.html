@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Textil | Venta por Rollo</title>
+    <style>
+        /* --- ESTILOS GENERALES Y PALETA DE COLORES --- */
+        :root {
+            --primario: #1a252f;
+            --secundario: #34495e;
+            --acento: #c8a2c8; /* Tono lila elegante */
+            --claro: #f8f9fa;
+            --oscuro: #2c3e50;
+            --gris-borde: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--claro);
+            color: var(--oscuro);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primario);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--acento);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #bdc3c7;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* --- SECCIONES DEL CATÁLOGO --- */
+        .seccion-titulo {
+            font-size: 1.8rem;
+            color: var(--primario);
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gris-borde);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seccion-titulo::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 30px;
+            background-color: var(--acento);
+            border-radius: 3px;
+        }
+
+        /* --- DISEÑO DE TARJETAS DE TELA --- */
+        .grid-telas {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .tarjeta-tela {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid var(--gris-borde);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tarjeta-tela:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .imagen-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-weight: bold;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .badge-calidad {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--primario);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .info-tela {
+            padding: 1.5rem;
+        }
+
+        .info-tela h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primario);
+        }
+
+        .info-tela .descripcion {
+            font-size: 0.9rem;
+            color: #4a5568;
+            margin-bottom: 1rem;
+            height: 60px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+
+        .detalles-tecnicos {
+            background-color: #f7fafc;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            border: 1px dashed #cbd5e0;
+        }
+
+        .detalles-tecnicos div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .detalles-tecnicos span.etiqueta {
+            font-weight: bold;
+            color: #718096;
+        }
+
+        /* --- SECCIÓN MUESTRAS DE COLOR --- */
+        .grid-colores {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .muestra-color {
+            background: white;
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+            border: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .circulo-color {
+            width: 100%;
+            height: 100px;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .muestra-color p {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--oscuro);
+        }
+
+        .muestra-color span {
+            font-size: 0.75rem;
+            color: #718096;
+            display: block;
+        }
+
+        /* --- BOTÓN DE ACCIÓN / COTIZAR --- */
+        .btn-cotizar {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: var(--secundario);
+            color: white;
+            padding: 0.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-cotizar:hover {
+            background-color: var(--acento);
+            color: var(--primario);
+        }
+
+        footer {
+            background-color: var(--primario);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 4rem;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVIDAD --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            .seccion-titulo { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Textiles Industriales S.A.</h1>
+        <p>Catálogo General de Telas por Rollo — Venta Exclusiva B2B</p>
+    </header>
+
+    <div class="contenedor">
+
+        <!-- ================= SECCIÓN 1: TEJIDO PLANO ================= -->
+        <h2 class="seccion-titulo">Línea Confección y Vestido (Tejido Plano)</h2>
+        <div class="grid-telas">
+            
+            <!-- Tela 1 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #e3f2fd;">
+                    [ Muestra Popelina ]
+                    <span class="badge-calidad">Comercial</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Popelina Polialgodón</h3>
+                    <p class="descripcion">Tela ligera, fresca y de estructura armada. Excelente comportamiento para el planchado rutinario.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>70% Poly / 30% Alg</span></div>
+                        <div><span class="etiqueta">Ancho:</span><span>1.50 metros</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 100 m</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+            <!-- Tela 2 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #eceff1;">
+                    [ Muestra Gabardina ]
+                    <span class="badge-calidad">Uso Rudo</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Gabardina Industrial</h3>
+                    <p class="descripcion">Tejido diagonal de alta densidad, resistente al rasgado, fricción extrema y lavados industriales pesados.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>100% Algodón</span></div>
+                        <div><span class="etiqueta">Gramaje:</span><span>260 g/m²</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 50 m</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+            <!-- Tela 3 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #d1c4e9;">
+                    [ Muestra Raso ]
+                    <span class="badge-calidad">Económica</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Raso / Satín Premium</h3>
+                    <p class="descripcion">Acabado liso de alto brillo y deslizamiento suave. Ideal para forros decorativos, disfraces o lencería.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>100% Poliéster</span></div>
+                        <div><span class="etiqueta">Ancho:</span><span>1.60 metros</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 150 m</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= SECCIÓN 2: TEJIDO DE PUNTO ================= -->
+        <h2 class="seccion-titulo">Línea Casual y Deportiva (Tejido de Punto)</h2>
+        <div class="grid-telas">
+            
+            <!-- Tela 4 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #ffe0b2;">
+                    [ Muestra Jersey ]
+                    <span class="badge-calidad">Premium</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Jersey Algodón Peinado</h3>
+                    <p class="descripcion">Suavidad excepcional al tacto, proceso antiencongimiento e hilos limpios sin impurezas. Ideal para marcas boutique.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>100% Alg. Peinado</span></div>
+                        <div><span class="etiqueta">Pilling:</span><span>Grado 5 (Excelente)</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 50 m</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+            <!-- Tela 5 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #f1f8e9;">
+                    [ Muestra Interlock ]
+                    <span class="badge-calidad">Comercial</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Interlock / Bombay</h3>
+                    <p class="descripcion">Tejido de punto doble cara de textura lisa en ambos lados. Cuerpo firme y excelente caída para ropa infantil.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>100% Poliéster</span></div>
+                        <div><span class="etiqueta">Ancho:</span><span>1.60 metros</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 100 m</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+            <!-- Tela 6 -->
+            <div class="tarjeta-tela">
+                <div class="imagen-placeholder" style="background-color: #e0f2f1;">
+                    [ Muestra Licra ]
+                    <span class="badge-calidad">Premium</span>
+                </div>
+                <div class="info-tela">
+                    <h3>Spandex Técnico Activo</h3>
+                    <p class="descripcion">Elongación en cuatro sentidos con memoria elástica de alta recuperación formal. Ideal para compresión deportiva.</p>
+                    <div class="detalles-tecnicos">
+                        <div><span class="etiqueta">Composición:</span><span>85% Nylon / 15% Elast</span></div>
+                        <div><span class="etiqueta">Gramaje:</span><span>300 g/m²</span></div>
+                        <div><span class="etiqueta">Presentación:</span><span>Rollo 50 yds</span></div>
+                    </div>
+                    <a href="#" class="btn-cotizar">Solicitar Muestra</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= SECCIÓN 3: PALETA DE COLORES ================= -->
+        <h2 class="seccion-titulo">Muestrario de Colores (Códigos de Teñido Industrial)</h2>
+        <div class="grid-colores">
+            
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #0b1d33;"></div>
+                <p>Azul Marino</p>
+                <span>PT-19-4029</span>
+            </div>
+
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #111111;"></div>
+                <p>Negro Absoluto</p>
+                <span>PT-19-4007</span>
+            </div>
+
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #5d1921;"></div>
+                <p>Vino Borgoña</p>
+                <span>PT-19-1725</span>
+            </div>
+
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #3b4d3a;"></div>
+                <p>Verde Oliva</p>
+                <span>PT-18-0525</span>
+            </div>
+
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #c8a2c8;"></div>
+                <p>Lila Lavanda</p>
+                <span>PT-14-3207</span>
+            </div>
+
+            <div class="muestra-color">
+                <div class="circulo-color" style="background-color: #ccff00;"></div>
+                <p>Verde Neón</p>
+                <span>PT-13-0630</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Textiles Industriales S.A. Todos los derechos reservados. Las muestras de color en pantalla pueden variar respecto al textil en físico.</p>
+    </footer>
+
+</body>
+</html>
